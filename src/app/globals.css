@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   THE BLACK HORSE — design tokens
+   Black · charcoal · graphite · muted silver · off-white
+------------------------------------------------------------------- */
+@theme {
+  --color-ink: #050505;
+  --color-coal: #0c0c0d;
+  --color-graphite: #151517;
+  --color-steel: #26262a;
+  --color-line: #2e2e33;
+  --color-mist: #8d8d93;
+  --color-silver: #b9b9be;
+  --color-bone: #ecebe6;
+  --color-danger: #e0a8a0;
+
+  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 25rem;
+}
+
+:root {
+  /* Arabic display type is visually larger — scale it down per locale */
+  --ds: 1;
+  --nav-h: 4.5rem;
+  color-scheme: dark;
+}
+
+html[lang="ar"] {
+  --font-sans: var(--font-plex-arabic), var(--font-inter-tight), system-ui, sans-serif;
+  --font-display: var(--font-plex-arabic), var(--font-anton), sans-serif;
+  --ds: 0.8;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  min-height: 100svh;
+}
+
+::selection {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-bone);
+  outline-offset: 4px;
+}
+
+/* ------------------------------------------------------------------
+   Editorial display type
+------------------------------------------------------------------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.d-hero { font-size: calc(clamp(3.2rem, min(11.5vw, 17svh), 13.5rem) * var(--ds)); }
+.d-xl   { font-size: calc(clamp(2.9rem, 7.6vw, 8.75rem) * var(--ds)); }
+.d-lg   { font-size: calc(clamp(2.6rem, 7vw, 7.25rem) * var(--ds)); }
+.d-md   { font-size: calc(clamp(1.9rem, 3.6vw, 3.4rem) * var(--ds)); line-height: 0.95; }
+.d-sm   { font-size: calc(clamp(1.4rem, 2.2vw, 2rem) * var(--ds)); line-height: 1; }
+.d-giant { font-size: calc(clamp(5rem, 22vw, 26rem) * var(--ds)); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(236 235 230 / 0.14);
+}
+
+/* Arabic: never letter-space (it breaks joining), no uppercase, roomier leading */
+html[lang="ar"] .display {
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+html[lang="ar"] .eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+html[lang="ar"] [class*="tracking-"] {
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] body {
+  line-height: 1.75;
+}
+
+/* ------------------------------------------------------------------
+   Film grain
+------------------------------------------------------------------- */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+/* Cinematic image treatment */
+.cine-img {
+  filter: grayscale(0.85) contrast(1.08) brightness(0.92);
+  transition: filter 0.9s var(--ease-cine), transform 1.2s var(--ease-cine);
+}
+.group:hover .cine-img,
+.group:focus-visible .cine-img {
+  filter: grayscale(0.2) contrast(1.05) brightness(1);
+}
+
+/* Scroll cue line */
+@keyframes cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.cue-line {
+  animation: cue 2.4s var(--ease-cine) infinite;
+}
+
+/* Hide scrollbars for horizontal strips while keeping them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Underline reveal for text links */
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) no-repeat;
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  transition: background-size 0.6s var(--ease-cine);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+  background-position: 0% 100%;
+}
+html[dir="rtl"] .link-underline {
+  background-position: 0% 100%;
+}
+html[dir="rtl"] .link-underline:hover,
+html[dir="rtl"] .link-underline:focus-visible {
+  background-position: 100% 100%;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain, .cue-line { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
